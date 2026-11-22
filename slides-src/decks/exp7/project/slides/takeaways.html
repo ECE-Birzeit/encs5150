@@ -1,0 +1,11 @@
+<section id="takeaways" class="dark">
+<div class="head"><p class="eyebrow">TAKEAWAYS</p>
+<h2>Four things to remember</h2></div>
+<div style="display:flex; flex-direction:column; gap:36px; margin-top:16px">
+<div class="agenda-row"><p class="agenda-num" style="color:#7FC98A">01</p><p class="agenda-text" style="color:#F6F5F0; font-size:36px">A static Fragment is named in XML; a dynamic one is put in an empty container with a transaction.</p></div>
+<div class="agenda-row"><p class="agenda-num" style="color:#7FC98A">02</p><p class="agenda-text" style="color:#F6F5F0; font-size:36px">Detach destroys only the view. Remove destroys the Fragment.</p></div>
+<div class="agenda-row"><p class="agenda-num" style="color:#7FC98A">03</p><p class="agenda-text" style="color:#F6F5F0; font-size:36px">Set up views in onViewCreated, and observe with getViewLifecycleOwner().</p></div>
+<div class="agenda-row"><p class="agenda-num" style="color:#7FC98A">04</p><p class="agenda-text" style="color:#F6F5F0; font-size:36px">Share data through a ViewModel from requireActivity(), never Fragment to Fragment.</p></div>
+</div>
+<aside>Things to try, from the lab page: addToBackStack(null) in replaceFragment, hide/show instead of detach/attach, a Reset button in NumberFragment, a layout-sw600dp tablet layout, and the Fragment Result API.</aside>
+</section>

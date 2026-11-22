@@ -1,0 +1,12 @@
+{
+  "name": "encs5150-slides",
+  "private": true,
+  "type": "module",
+  "description": "Builds the experiment slide decks in public/slides. See make.sh.",
+  "scripts": {
+    "build": "./make.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

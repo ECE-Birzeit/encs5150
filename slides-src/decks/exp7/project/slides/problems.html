@@ -1,0 +1,16 @@
+<section id="problems">
+<div class="head"><p class="eyebrow">08 · COMMON PROBLEMS</p>
+<h2>If it doesn't work</h2></div>
+<table class="grid" style="font-size:23px">
+<tr><th style="width:40%">Symptom</th><th>Cause and fix</th></tr>
+<tr><td>The box stays at 0</td><td><code>new ViewModelProvider(this)</code> gives each Fragment its own ViewModel. Use <code>requireActivity()</code>.</td></tr>
+<tr><td><code>ClassNotFoundException</code> for ButtonFragment</td><td><code>android:name</code> needs the full class name: <code>edu.birzeit.encs5150.exp7.ButtonFragment</code></td></tr>
+<tr><td><code>No view found for id …</code></td><td>The transaction uses an id that isn't in <code>activity_main.xml</code>. Use <code>R.id.fragment_container</code>.</td></tr>
+<tr><td><code>Fragment already added</code></td><td>The same object was added twice. Create it with <code>new</code> for each add.</td></tr>
+<tr><td><code>String resource ID #0x3</code></td><td><code>setText</code> got an <code>int</code>. Use <code>String.valueOf(count)</code>.</td></tr>
+<tr><td><code>observe(this, …)</code> is underlined</td><td>Observe with <code>getViewLifecycleOwner()</code>, or each Attach adds another observer.</td></tr>
+<tr><td><code>NullPointerException</code> in increment</td><td>Start the LiveData at a value: <code>new MutableLiveData&lt;&gt;(0)</code>.</td></tr>
+<tr><td>Logcat shows nothing</td><td>Search for <code>FragmentLifecycle</code>, with the level at Debug or lower.</td></tr>
+</table>
+<aside>A button that does nothing usually has a missing or wrong findViewById(...).setOnClickListener line in MainActivity.</aside>
+</section>

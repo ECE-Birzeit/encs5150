@@ -1,0 +1,26 @@
+<section id="activity">
+<div class="head"><p class="eyebrow">05 · MAINACTIVITY</p>
+<h2>The Activity only moves Fragments around</h2></div>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<pre class="code" style="width:960px; box-sizing:border-box; flex:none; font-size:22px"><span class="kw">private void</span> replaceFragment() {
+    Fragment current = findCurrentOrWarn();
+    <span class="kw">if</span> (current == <span class="kw">null</span>) <span class="kw">return</span>;
+    <span class="kw">if</span> (current.isDetached()) {
+        <span class="cm">// Toast: "Attach the fragment first"</span>
+        <span class="kw">return</span>;
+    }
+    Fragment next = (current <span class="kw">instanceof</span> MessageFragment)
+            ? <span class="kw">new</span> NumberFragment() : <span class="kw">new</span> MessageFragment();
+    fragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, next)
+            .commit();
+}</pre>
+<div class="pts" style="flex:1">
+<div class="pt"><p class="num">01</p><p class="body"><b>Each button runs one method</b>, and each method is one transaction.</p></div>
+<div class="pt"><p class="num">02</p><p class="body"><b>findCurrentOrWarn</b> calls <code>findFragmentById(R.id.fragment_container)</code>. It finds a detached Fragment too, and shows “Add a fragment first” if the box is empty.</p></div>
+<div class="pt"><p class="num">03</p><p class="body"><b>addFragment</b> creates a <code>new MessageFragment()</code> each time, only if the box is empty.</p></div>
+<div class="pt"><p class="num">04</p><p class="body"><b>replaceFragment</b> swaps Message ↔ Number, and refuses a detached Fragment: <code>replace</code> would leave it behind in the manager.</p></div>
+</div>
+</div>
+<aside>The Activity plays no part in passing the count. That goes through the ViewModel.</aside>
+</section>

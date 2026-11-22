@@ -1,0 +1,25 @@
+<section id="static-dynamic">
+<div class="head"><p class="eyebrow">01 · WHAT A FRAGMENT IS</p>
+<h2>Two ways to put a Fragment in an Activity</h2></div>
+<div class="cards">
+<div class="card" style="border-top:10px solid #2E7D32">
+<p class="tag tag-green">STATIC · ButtonFragment</p>
+<pre class="code" style="font-size:21px">&lt;androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fragment_button"
+    <span class="kw">android:name</span>="edu.birzeit.encs5150.exp7.ButtonFragment"
+    … /&gt;</pre>
+<p class="body">The XML names the Fragment class with <code>android:name</code>, <b>package included</b>. Android creates it when the layout is inflated.</p>
+<p class="body"><b>Can't</b> be removed or swapped.</p>
+</div>
+<div class="card" style="border-top:10px solid #0277BD">
+<p class="tag tag-blue">DYNAMIC · the box</p>
+<pre class="code" style="font-size:21px">&lt;androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fragment_container"
+    android:layout_height="0dp"
+    android:layout_weight="1" … /&gt;</pre>
+<p class="body">No <code>android:name</code>, so it starts <b>empty</b>. Java code runs a transaction to put a Fragment in it.</p>
+<p class="body"><b>Can</b> be added, removed and swapped at runtime.</p>
+</div>
+</div>
+<aside>Height 0dp with weight 1 makes the box take the rest of the screen. The two rows of buttons sit between the two containers.</aside>
+</section>

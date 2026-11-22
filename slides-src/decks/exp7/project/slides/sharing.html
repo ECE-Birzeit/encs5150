@@ -1,0 +1,12 @@
+<section id="sharing" class="alt">
+<div class="head"><p class="eyebrow">04 · SHARING DATA</p>
+<h2>Fragments should not call each other</h2></div>
+<p class="lead">If <code>ButtonFragment</code> held a reference to <code>MessageFragment</code>, it would break as soon as the box held a <code>NumberFragment</code>, or nothing at all.</p>
+<table class="grid" style="font-size:26px">
+<tr><th style="width:26%">Way</th><th style="width:44%">How it works</th><th>Use it for</th></tr>
+<tr style="background:#FCFBF8"><td><b>Shared ViewModel</b><br><span class="tag tag-green" style="font-size:20px">THIS LAB</span></td><td>Both Fragments get the <b>same</b> ViewModel from their Activity. One changes the data, the others observe it.</td><td>Data several Fragments show, which should survive a rotation</td></tr>
+<tr><td>Fragment Result API</td><td>One Fragment sends a Bundle with <code>setFragmentResult</code>, another receives it with <code>setFragmentResultListener</code></td><td>Handing one result back once, such as a choice made in a dialog</td></tr>
+<tr><td>Interface through the Activity<br><span class="tag tag-soft" style="font-size:20px">THE MANUAL</span></td><td>The Fragment calls a method on its Activity, and the Activity calls a method on the other Fragment</td><td>Older code. The Activity has to hold both Fragments together.</td></tr>
+</table>
+<aside>The lab uses the first. The other two are here so you recognise them; the last "Things to try" item rewrites the lab with the Fragment Result API.</aside>
+</section>

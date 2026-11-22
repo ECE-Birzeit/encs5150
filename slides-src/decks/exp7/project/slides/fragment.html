@@ -1,0 +1,19 @@
+<section id="fragment" class="alt">
+<div class="head"><p class="eyebrow">01 · WHAT A FRAGMENT IS</p>
+<h2>A piece of screen that lives inside an Activity</h2></div>
+<div style="display:flex; gap:64px; align-items:flex-start">
+<pre class="code" style="width:860px; box-sizing:border-box"><span class="kw">public class</span> ButtonFragment <span class="kw">extends</span> Fragment {
+    <span class="kw">public</span> ButtonFragment() {
+        <span class="kw">super</span>(R.layout.fragment_button);
+        <span class="cm">// the layout this Fragment shows</span>
+    }
+}</pre>
+<div class="pts" style="flex:1">
+<div class="pt"><p class="num">01</p><p class="body">It extends <code>androidx.fragment.app.Fragment</code> and has <b>its own layout and its own code</b>.</p></div>
+<div class="pt"><p class="num">02</p><p class="body">It is <b>not</b> a screen on its own. It always sits inside an Activity, and is destroyed with it.</p></div>
+<div class="pt"><p class="num">03</p><p class="body">One Activity can host several Fragments, and the same Fragment can be used in several Activities.</p></div>
+</div>
+</div>
+<p class="body" style="margin-top:auto">Passing the layout to <code>super(…)</code> replaces the <code>onCreateView</code> method the wizard generates. In the lab, the three Fragments extend <code>LoggedFragment</code>, which extends <code>Fragment</code> and logs every callback.</p>
+<aside>On a tablet one screen can show a list and its details side by side: two Fragments in one Activity. That is the problem Fragments solve.</aside>
+</section>

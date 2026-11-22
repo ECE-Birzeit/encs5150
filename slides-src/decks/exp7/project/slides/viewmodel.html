@@ -1,0 +1,26 @@
+<section id="viewmodel">
+<div class="head"><p class="eyebrow">04 · SHARING DATA</p>
+<h2>CounterViewModel holds the count</h2></div>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<pre class="code" style="width:980px; box-sizing:border-box; flex:none"><span class="kw">public class</span> CounterViewModel <span class="kw">extends</span> ViewModel {
+
+    <span class="kw">private final</span> MutableLiveData&lt;Integer&gt; count =
+            <span class="kw">new</span> MutableLiveData&lt;&gt;(0);
+
+    <span class="cm">// Read-only for the Fragments that show the count</span>
+    <span class="kw">public</span> LiveData&lt;Integer&gt; getCount() {
+        <span class="kw">return</span> count;
+    }
+
+    <span class="kw">public void</span> increment() {
+        count.setValue(count.getValue() + 1);
+    }
+}</pre>
+<div class="pts">
+<div><h3>ViewModel</h3><p class="body">Holds a screen's data. Android keeps it alive while its owner is on screen, <b>including through rotations</b>.</p></div>
+<div><h3>LiveData</h3><p class="body">A value others can observe. <code>getCount()</code> returns it as plain <code>LiveData</code>, which has no <code>setValue</code>.</p></div>
+<div><h3>increment()</h3><p class="body">The only way to change it. <code>setValue</code> tells every observer.</p></div>
+</div>
+</div>
+<aside>Start the MutableLiveData at 0: with new MutableLiveData&lt;&gt;() the value is null and increment() throws a NullPointerException.</aside>
+</section>

@@ -1,0 +1,34 @@
+<section id="observe" class="alt">
+<div class="head"><p class="eyebrow">04 · SHARING DATA</p>
+<h2>One Fragment changes it, the others observe it</h2></div>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<pre class="code" style="width:1000px; box-sizing:border-box; flex:none; font-size:22px"><span class="cm">// In onViewCreated of every Fragment</span>
+CounterViewModel counter = <span class="kw">new</span> ViewModelProvider(
+        <span class="kw">requireActivity()</span>).get(CounterViewModel.class);
+
+<span class="cm">// ButtonFragment</span>
+countButton.setOnClickListener(v -&gt; counter.increment());
+
+<span class="cm">// MessageFragment</span>
+counter.getCount().observe(<span class="kw">getViewLifecycleOwner()</span>, count -&gt;
+        messageTextView.setText(
+                <span class="st">"The button was clicked "</span> + count + <span class="st">" times"</span>));
+<span class="cm">// NumberFragment: the same, with String.valueOf(count)</span></pre>
+<div style="flex:1; display:flex; flex-direction:column; align-items:stretch; gap:16px">
+<div class="node node-green"><p>ButtonFragment</p><p class="mono">increment()</p></div>
+<x-connector style="height:44px; align-self:center; color:#17201B; border-width:3px"></x-connector>
+<div class="node node-dark"><p>CounterViewModel</p><p class="mono">count = 3</p></div>
+<x-connector style="height:44px; align-self:center; color:#17201B; border-width:3px"></x-connector>
+<div style="display:flex; gap:16px">
+<div class="node node-blue" style="flex:1; font-size:24px; padding:20px 8px"><p>Message</p><p class="mono">“…3 times”</p></div>
+<div class="node node-orange" style="flex:1; font-size:24px; padding:20px 8px"><p>Number</p><p class="mono">3</p></div>
+</div>
+</div>
+</div>
+<div class="cards" style="margin-top:auto; gap:24px">
+<p class="body" style="flex:1"><b>requireActivity()</b> makes the Activity the owner, so every Fragment gets the same object.</p>
+<p class="body" style="flex:1"><b>observe</b> runs at once with the current value, then on every change.</p>
+<p class="body" style="flex:1"><b>getViewLifecycleOwner()</b> removes the observer when the view is destroyed.</p>
+</div>
+<aside>Because observe runs immediately, a MessageFragment added after three clicks shows "3 times" right away. A detached Fragment has no view, so it has no observer and never touches a view it no longer has.</aside>
+</section>

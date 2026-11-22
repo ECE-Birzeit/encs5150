@@ -1,0 +1,16 @@
+<section id="run" class="alt">
+<div class="head"><p class="eyebrow">06 · RUN AND CHECK</p>
+<h2>Press each button and read Logcat</h2></div>
+<table class="grid" style="font-size:23px">
+<tr><th style="width:14%">Press</th><th style="width:30%">On screen</th><th>Logcat (<code>FragmentLifecycle</code>)</th></tr>
+<tr><td><b>Click me</b> ×3, <b>Add</b></td><td>Blue box: “clicked 3 times”</td><td><code>MessageFragment</code>: onAttach … onResume</td></tr>
+<tr><td><b>Detach</b></td><td>The blue box disappears</td><td>onPause, onStop, onDestroyView</td></tr>
+<tr><td><b>Click me</b> ×2</td><td>Nothing changes</td><td>Nothing: the detached Fragment has no view, so no observer</td></tr>
+<tr><td><b>Attach</b></td><td>Back, count <b>includes</b> the two clicks</td><td>onCreateView, onViewCreated, onStart, onResume. No onAttach or onCreate.</td></tr>
+<tr><td><b>Replace</b></td><td>Orange box, same count as a number</td><td>old stops (onPause, onStop) · new: onAttach … onStart · old destroyed (onDestroyView, onDestroy, onDetach) · new: onResume</td></tr>
+<tr><td><b>Remove</b></td><td>The box is empty</td><td>onPause, onStop, onDestroyView, onDestroy, onDetach</td></tr>
+<tr><td><b>Add</b></td><td>Blue box, still the right count</td><td>A brand-new <code>MessageFragment</code>: onAttach … onResume</td></tr>
+</table>
+<p class="small">Remove, Replace, Detach or Attach with an empty box: “Add a fragment first”. Add with a full box: “The box already has a fragment”.</p>
+<aside>Type FragmentLifecycle in Logcat's search box. At launch, ButtonFragment logs onAttach through onResume and the box is empty.</aside>
+</section>

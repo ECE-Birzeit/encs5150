@@ -1,0 +1,19 @@
+<section id="app">
+<div class="head"><p class="eyebrow">THE LAB APP</p>
+<h2>One screen, three Fragments</h2></div>
+<div style="display:flex; gap:96px; align-items:center">
+<div class="phone">
+<div class="bar"><p class="btn">Click me</p></div>
+<div class="row"><p class="btn">Add</p><p class="btn">Remove</p><p class="btn">Replace</p></div>
+<div class="row"><p class="btn">Detach</p><p class="btn">Attach</p></div>
+<div class="box"><p>The button was clicked 3 times</p></div>
+</div>
+<div class="pts" style="gap:32px; flex:1">
+<div class="key"><div class="sw" style="background:#2E7D32"></div><div><h3>ButtonFragment, always there</h3><p class="body">A green bar with one button. Each click adds one to the count.</p></div></div>
+<div class="key"><div class="sw" style="background:#6750A4"></div><div><h3>Five buttons, one transaction each</h3><p class="body">Add, Remove, Replace, Detach and Attach change the Fragment in the box.</p></div></div>
+<div class="key"><div class="sw" style="background:linear-gradient(90deg,#0277BD 50%,#EF6C00 50%)"></div><div><h3>The box: MessageFragment or NumberFragment</h3><p class="body">Blue shows a sentence, orange shows a big number. Both show the current count.</p></div></div>
+<div class="key"><div class="sw" style="background:#17201B"></div><div><h3>Every Fragment logs its lifecycle</h3><p class="body">Search Logcat for <code>FragmentLifecycle</code> to see what each button does.</p></div></div>
+</div>
+</div>
+<aside>The box starts empty. The Fragments never refer to each other: the count goes through a shared ViewModel.</aside>
+</section>

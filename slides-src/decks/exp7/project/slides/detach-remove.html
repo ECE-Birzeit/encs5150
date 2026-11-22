@@ -1,0 +1,23 @@
+<section id="detach-remove">
+<div class="head"><p class="eyebrow">06 · RUN AND CHECK</p>
+<h2>Same on screen, different in Logcat</h2></div>
+<div class="cards">
+<div class="card" style="border-top:10px solid #0277BD">
+<p class="tag tag-blue">DETACH → ATTACH</p>
+<h3>The Fragment object stays alive</h3>
+<p class="body">Detach destroys only the view. <code>onDestroy</code> is not called. Attach gives the <b>same</b> object a new view.</p>
+</div>
+<div class="card" style="border-top:10px solid #EF6C00">
+<p class="tag" style="color:#B65200">REMOVE → ADD</p>
+<h3>The Fragment object is gone</h3>
+<p class="body">Remove runs all the way to <code>onDetach</code>. Add creates a brand-new Fragment.</p>
+</div>
+<div class="card" style="border-top:10px solid #2E7D32">
+<p class="tag tag-green">ROTATE THE EMULATOR</p>
+<h3>Everything is rebuilt, the count isn't</h3>
+<p class="body">Every Fragment is destroyed and created again, because rotation recreates the Activity. The FragmentManager restores the one in the box, and the <b>ViewModel survives</b>.</p>
+</div>
+</div>
+<p class="lead" style="margin-top:auto">In every case the count is right, because it never lived in a Fragment.</p>
+<aside>Use the rotate buttons in the emulator's toolbar, with a Fragment in the box.</aside>
+</section>

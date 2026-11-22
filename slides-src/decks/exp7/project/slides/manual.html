@@ -1,0 +1,15 @@
+<section id="manual" class="alt">
+<div class="head"><p class="eyebrow">07 · DIFFERENCES FROM THE MANUAL</p>
+<h2>What the guide changes, and why</h2></div>
+<table class="grid" style="font-size:24px">
+<tr><th style="width:27%">Manual</th><th style="width:30%">This guide</th><th>Why</th></tr>
+<tr><td>Two apps</td><td>One app</td><td>Communication works with a Fragment that comes and goes</td></tr>
+<tr><td>Interface through the Activity</td><td>Shared <code>ViewModel</code></td><td>No middleman, no crash when the receiver is missing, the count survives rotation</td></tr>
+<tr><td><code>&lt;fragment&gt;</code> tag</td><td><code>FragmentContainerView</code></td><td>Android Studio flags the tag. The container handles transactions correctly.</td></tr>
+<tr><td><code>onActivityCreated</code></td><td><code>onViewCreated</code></td><td>Deprecated. <code>view.findViewById</code> searches only this Fragment's layout.</td></tr>
+<tr><td>One Fragment object for every Add</td><td><code>new</code> Fragment per add</td><td>Adding the same object twice throws <code>Fragment already added</code></td></tr>
+<tr><td>Only <b>add</b> is shown</td><td>All five operations, logged</td><td>The log shows what each one does</td></tr>
+<tr><td><code>final int[] i = {0}</code></td><td><code>count</code> in the ViewModel</td><td>The array lost the count on rotation</td></tr>
+</table>
+<aside>The page also lists smaller changes: clearer names, super(layout) instead of onCreateView, lambdas, getSupportFragmentManager, readable colours and full XML layouts.</aside>
+</section>

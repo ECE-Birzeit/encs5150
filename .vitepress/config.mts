@@ -18,7 +18,7 @@ export default withPwa(defineConfig({
   title: 'ENCS5150 Android Lab',
   description:
     'Step-by-step Android (Java) guides for the ENCS515 Advanced Computer Systems Engineering Lab at Birzeit University.',
-  srcExclude: ['README.md'],
+  srcExclude: ['README.md', 'slides-src/**'],
   cleanUrls: true,
   lastUpdated: true,
 

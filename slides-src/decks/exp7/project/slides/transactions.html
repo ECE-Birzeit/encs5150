@@ -1,0 +1,23 @@
+<section id="transactions" class="alt">
+<div class="head"><p class="eyebrow">02 · FRAGMENT TRANSACTIONS</p>
+<h2>The FragmentManager changes Fragments in transactions</h2></div>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<div style="width:700px; display:flex; flex-direction:column; gap:24px; flex:none">
+<pre class="code">getSupportFragmentManager()
+    .beginTransaction()
+    .add(R.id.fragment_container,
+         <span class="kw">new</span> MessageFragment())
+    .commit();</pre>
+<p class="body">Begin it, say what to do, commit it. Get a Fragment back with <code>findFragmentById(R.id.fragment_container)</code>, or by a tag with <code>findFragmentByTag("message")</code>.</p>
+</div>
+<table class="grid" style="font-size:25px">
+<tr><th style="width:30%">Operation</th><th>The Fragment</th><th style="width:18%">Its view</th></tr>
+<tr><td><code>add</code></td><td>Created and put in the container</td><td>Shown</td></tr>
+<tr><td><code>remove</code></td><td>Destroyed, taken out of the manager</td><td>Gone</td></tr>
+<tr><td><code>replace</code></td><td>The one in the container is removed, then this one is added</td><td>Swapped</td></tr>
+<tr><td><code>detach</code></td><td>Kept in the manager</td><td>Destroyed</td></tr>
+<tr><td><code>attach</code></td><td>A detached Fragment gets a new view</td><td>Shown</td></tr>
+</table>
+</div>
+<aside>Each of the five buttons in MainActivity runs exactly one of these transactions.</aside>
+</section>

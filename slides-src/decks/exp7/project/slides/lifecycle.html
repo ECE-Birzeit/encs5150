@@ -1,0 +1,21 @@
+<section id="lifecycle">
+<div class="head"><p class="eyebrow">03 · THE LIFECYCLE</p>
+<h2>The view can die while the Fragment lives on</h2></div>
+<div style="display:grid; grid-template-columns:240px repeat(6, 1fr); gap:18px; align-items:center">
+<p class="rowlabel">Added</p>
+<p class="chip chip-frag">onAttach</p><p class="chip chip-frag">onCreate</p><p class="chip chip-view">onCreateView</p><p class="chip chip-view">onViewCreated</p><p class="chip chip-run">onStart</p><p class="chip chip-run">onResume</p>
+<p class="rowlabel">Detached</p>
+<p class="chip chip-run">onPause</p><p class="chip chip-run">onStop</p><p class="chip chip-view">onDestroyView</p><div></div><div></div><div></div>
+<p class="rowlabel">Attached again</p>
+<div></div><div></div><p class="chip chip-view">onCreateView</p><p class="chip chip-view">onViewCreated</p><p class="chip chip-run">onStart</p><p class="chip chip-run">onResume</p>
+<p class="rowlabel">Removed</p>
+<p class="chip chip-run">onPause</p><p class="chip chip-run">onStop</p><p class="chip chip-view">onDestroyView</p><p class="chip chip-frag">onDestroy</p><p class="chip chip-frag">onDetach</p><div></div>
+</div>
+<div style="display:flex; gap:48px">
+<div style="display:flex; gap:16px; align-items:center"><div style="width:36px; height:36px; box-sizing:border-box; border:3px solid #17201B; border-radius:8px; background:#FCFBF8"></div><p class="small" style="color:#17201B">The Fragment object</p></div>
+<div style="display:flex; gap:16px; align-items:center"><div style="width:36px; height:36px; border-radius:8px; background:#0277BD"></div><p class="small" style="color:#17201B">Its view</p></div>
+<div style="display:flex; gap:16px; align-items:center"><div style="width:36px; height:36px; border-radius:8px; background:#D9D7CD"></div><p class="small" style="color:#17201B">Started and resumed</p></div>
+</div>
+<p class="body" style="margin-top:auto">The views exist only between <b>onViewCreated</b> and <b>onDestroyView</b>, so code that uses them goes in <code>onViewCreated</code>. <code>LoggedFragment</code> writes each callback to Logcat with the tag <code>FragmentLifecycle</code>.</p>
+<aside>Detach stops at onDestroyView. Attach skips onAttach and onCreate, because the Fragment object was never destroyed.</aside>
+</section>
