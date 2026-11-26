@@ -20,6 +20,18 @@ export default withPwa(defineConfig({
     'Step-by-step Android (Java) guides for the ENCS515 Advanced Computer Systems Engineering Lab at Birzeit University.',
   srcExclude: ['README.md', 'slides-src/**'],
   cleanUrls: true,
+
+  vite: {
+    resolve: {
+      alias: [
+        // "On this page" with foldable sections (theme/components/CollapsibleOutline.vue)
+        {
+          find: /^.*\/VPDocAsideOutline\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/CollapsibleOutline.vue', import.meta.url)),
+        },
+      ],
+    },
+  },
   lastUpdated: true,
 
   head: [
