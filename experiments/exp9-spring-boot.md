@@ -268,7 +268,14 @@ Inside the emulator, `localhost` is the emulator itself. The emulator reaches yo
    ```
 
 3. Your server uses plain `http://`, which Android blocks by default. Add `res/xml/network_security_config.xml` and the `networkSecurityConfig` line in the manifest, as in [Exp 8 → HTTPS, and a narrow exception for your own server](./exp8-rest-api#_6-https-and-a-narrow-exception-for-your-own-server).
-4. Run the app.
+4. Since Android 17, an app also needs the user's permission to reach your own network, which includes `10.0.2.2`. Without it the connection is silently dropped, and after 10 seconds the app says "The server took too long to answer". Add this line below the `INTERNET` permission in the manifest:
+
+   ```xml
+   <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+   ```
+
+5. Run the app once. Then, on the emulator, open **Settings → Apps → Exp8Rest → Permissions → Nearby devices** and choose **Allow**. You only do this once per install. On an emulator with Android 16 or older, skip steps 4 and 5.
+6. Go back to the app.
 
 - **Get Data** lists the six students, now from your laptop.
 - **Add Student** shows `The server answered 201 with:` and the new student, with `"id": 7`. Press it again and the next one gets `8`. Unlike JSONPlaceholder, your server really saves them: press **Get Data** and they are in the list, and `GET /students` in Postman shows them too.
@@ -371,6 +378,7 @@ The manual says that services are shared between requests and that this "require
 | `415 Unsupported Media Type` | The body is sent as text. In Postman, set **Body → raw → JSON**, so it sends `Content-Type: application/json`. |
 | Every `POST` and `PUT` answers `400`, and the Run panel says `Cannot map 'null' into type 'int'` | `Student` has a constructor with parameters, so Jackson uses it instead of the setters. Remove it, and keep only the empty constructor. |
 | `400 Bad Request` on a `POST` that looks right | The JSON is invalid (a missing quote or comma), a field name is wrong, or the age is missing. Field names are case-sensitive: `"Name"` is not `"name"`. |
+| The app says "The server took too long to answer", but Postman works | The app doesn't have the local network permission, so Android 17 drops its connections to `10.0.2.2`. Add `ACCESS_LOCAL_NETWORK` to the manifest and allow **Nearby devices** in the app's settings, as in [Use it from the Exp 8 app](#use-it-from-the-exp-8-app). |
 | The app says "No internet connection" or the request times out | The app uses `localhost` instead of `10.0.2.2`, the port is wrong, or the server isn't running. On a real phone `10.0.2.2` doesn't work: use your laptop's IP address on the same Wi-Fi, add it to `network_security_config.xml`, and allow Java through the firewall. |
 | `Cleartext HTTP traffic to 10.0.2.2 not permitted` | `network_security_config.xml` is missing, or the manifest doesn't point to it. |
 

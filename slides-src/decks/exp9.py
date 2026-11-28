@@ -109,7 +109,7 @@ public ResponseEntity<Student> add(@RequestBody Student student) {
      'body': 'In the emulator, <code>localhost</code> is the emulator. <code>10.0.2.2</code> is your laptop.'},
     {'tag': 'NETWORK SECURITY CONFIG', 'color': 'blue', 'title': 'Plain HTTP, one address', 'blocks': [('code', '<domain-config\n    cleartextTrafficPermitted="true">\n    <domain>10.0.2.2</domain>\n</domain-config>', {'lang': 'xml', 'size': 19})],
      'body': 'Your server has no HTTPS. Allow cleartext for <code>10.0.2.2</code> only, as in Exp 8.'}]),
-  ('body', 'Add Student now really saves: each one gets the next id, and Get Data lists them.', {'bottom': True})]},
+  ('body', 'Android 17 and later: also add the <code>ACCESS_LOCAL_NETWORK</code> permission, then allow <b>Nearby devices</b> in the app\'s settings. Without it, every request times out.', {'bottom': True})]},
  {'id': 'manual', 'eyebrow': '09 · DIFFERENCES FROM THE MANUAL', 'title': 'What the guide changes', 'body': [
   ('table', ['Manual', 'This guide', 'Why'], [
     ['Users: name, user name, email', 'Students: id, name, age', 'The Exp 8 app can call it'],
