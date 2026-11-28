@@ -6,14 +6,8 @@ public class Student {
     private String name;
     private int age;
 
-    // Jackson needs an empty constructor to build a Student from JSON
+    // Jackson builds a Student from JSON with this empty constructor, then the setters
     public Student() {
-    }
-
-    public Student(int id, String name, int age) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
     }
 
     public int getId() {

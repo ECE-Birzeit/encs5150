@@ -15,12 +15,19 @@ public class StudentService {
     private int nextId = 1;
 
     public StudentService() {
-        add(new Student(0, "Ahmad", 21));
-        add(new Student(0, "Omar", 22));
-        add(new Student(0, "Sara", 20));
-        add(new Student(0, "Yousef", 23));
-        add(new Student(0, "Rania", 21));
-        add(new Student(0, "Kareem", 22));
+        add(student("Ahmad", 21));
+        add(student("Omar", 22));
+        add(student("Sara", 20));
+        add(student("Yousef", 23));
+        add(student("Rania", 21));
+        add(student("Kareem", 22));
+    }
+
+    private static Student student(String name, int age) {
+        Student student = new Student();
+        student.setName(name);
+        student.setAge(age);
+        return student;
     }
 
     public synchronized List<Student> findAll() {

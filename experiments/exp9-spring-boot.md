@@ -70,10 +70,14 @@ When Spring creates the controller, it sees that the constructor needs a `Studen
 
 You never write JSON yourself on the server. Spring Boot includes **Jackson**, a library that converts between Java objects and JSON:
 
-- **Out:** when a controller method returns a `Student` or a `List<Student>`, Jackson calls its **getters** and writes one JSON field per getter: `getName()` becomes `"name"`.
+- **Out:** when a controller method returns a `Student` or a `List<Student>`, Jackson calls its **getters** and writes one JSON field per getter: `getName()` becomes `"name"`. It writes them in alphabetical order, so a student comes out as `{"age":21,"id":1,"name":"Ahmad"}`. The order of fields doesn't matter in JSON.
 - **In:** for a `@RequestBody Student`, Jackson calls the **empty constructor**, then a **setter** for each field in the JSON: `"age": 21` calls `setAge(21)`. A field the JSON leaves out keeps its default: `null` for a `String`, `0` for an `int`.
 
 So the model class needs a public empty constructor and a getter and setter for each field. That is the only reason they are there.
+
+::: warning Don't add a constructor with parameters
+If `Student` also had a constructor such as `Student(int id, String name, int age)`, Jackson would use that one instead. A `POST` has no `id`, so Jackson would have to pass `null` as an `int`, and every `POST` would fail with `400 Bad Request` and `Cannot map 'null' into type 'int'` in the Run panel.
+:::
 
 ### Status codes with `ResponseEntity`
 
@@ -171,7 +175,7 @@ In the `models` package, create a class `Student` and replace its contents with:
 
 <<< @/snippets/exp9/Student.java{java}
 
-It has the same three fields as a student in Exp 8: `id`, `name` and `age`, so the Exp 8 app can read it without changes. The fields are `private`, and Jackson reaches them through the getters and setters, as in [JSON in and out](#json-in-and-out). The empty constructor is for Jackson. The other one is for the service, to make the first six students.
+It has the same three fields as a student in Exp 8: `id`, `name` and `age`, so the Exp 8 app can read it without changes. The fields are `private`, and Jackson reaches them through the getters and setters. It has only the empty constructor, for the reason in [JSON in and out](#json-in-and-out).
 
 ## Step 6: The service
 
@@ -179,7 +183,7 @@ In the `services` package, create a class `StudentService` and replace its conte
 
 <<< @/snippets/exp9/StudentService.java{java}
 
-1. **`@Service`** makes Spring create one `StudentService` when the server starts. Its constructor adds the same six students as [`/api/students.json`](/api/students.json){target="_blank"}, the file the Exp 8 app downloads.
+1. **`@Service`** makes Spring create one `StudentService` when the server starts. Its constructor adds the same six students as [`/api/students.json`](/api/students.json){target="_blank"}, the file the Exp 8 app downloads. The small helper `student` makes each one with the empty constructor and the setters.
 2. **`add`** gives each new student the next id, whatever id the client sent. Ids are never reused, even after a delete.
 3. **`findById`** returns an **`Optional`**: a box that holds the student, or is empty when there is no student with that id. The controller turns an empty one into `404`.
 4. **`update`** changes the name and age of the student with that id, but never the id.
@@ -365,6 +369,7 @@ The manual says that services are shared between requests and that this "require
 | `404` for `/students` while `/hello` works | `StudentController` is outside the scanned packages, or the server wasn't rerun after you added it. |
 | A change you made has no effect | The server is still running your old code. Click **Rerun**. |
 | `415 Unsupported Media Type` | The body is sent as text. In Postman, set **Body → raw → JSON**, so it sends `Content-Type: application/json`. |
+| Every `POST` and `PUT` answers `400`, and the Run panel says `Cannot map 'null' into type 'int'` | `Student` has a constructor with parameters, so Jackson uses it instead of the setters. Remove it, and keep only the empty constructor. |
 | `400 Bad Request` on a `POST` that looks right | The JSON is invalid (a missing quote or comma), a field name is wrong, or the age is missing. Field names are case-sensitive: `"Name"` is not `"name"`. |
 | The app says "No internet connection" or the request times out | The app uses `localhost` instead of `10.0.2.2`, the port is wrong, or the server isn't running. On a real phone `10.0.2.2` doesn't work: use your laptop's IP address on the same Wi-Fi, add it to `network_security_config.xml`, and allow Java through the firewall. |
 | `Cleartext HTTP traffic to 10.0.2.2 not permitted` | `network_security_config.xml` is missing, or the manifest doesn't point to it. |
