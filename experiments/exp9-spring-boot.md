@@ -2,6 +2,7 @@
 title: "Spring Boot Part 1"
 short: "Spring Boot 1"
 manual: "/ENCS515-Manual-2025.pdf#page=102"
+slides: "/slides/exp9-spring-boot.pdf"
 ---
 # Spring Boot Part 1
 

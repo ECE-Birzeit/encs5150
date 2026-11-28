@@ -1,5 +1,5 @@
 TITLE = "Spring Boot Part 1"
-LAYERS = '''<div style="display:grid; grid-template-columns:1fr 60px 1fr 60px 1fr; gap:12px; align-items:center">
+LAYERS = '''<div style="display:grid; grid-template-columns:1fr 100px 1fr 100px 1fr; gap:12px; align-items:center">
 <div class="node node-blue" style="font-size:26px">Controller<br><span style="font-size:20px">StudentController</span></div>
 <p class="small" style="text-align:center">calls</p>
 <div class="node node-green" style="font-size:26px">Service<br><span style="font-size:20px">StudentService</span></div>
