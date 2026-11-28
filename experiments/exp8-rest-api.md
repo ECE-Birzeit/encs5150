@@ -30,7 +30,7 @@ In this lab you build an app that talks to two servers. **Get Data** downloads a
 | `PUT` | Replace | `PUT /students/3` replaces student 3 |
 | `DELETE` | Delete | `DELETE /students/3` deletes student 3 |
 
-In Exp 9 you write a server like this yourself with Spring Boot. In this lab you only write the app side.
+In [Exp 9](./exp9-spring-boot) you write a server like this yourself with Spring Boot. In this lab you only write the app side.
 
 ### A request and its response
 

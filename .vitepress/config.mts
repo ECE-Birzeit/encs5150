@@ -20,6 +20,8 @@ export default withPwa(defineConfig({
     'Step-by-step Android (Java) guides for the ENCS515 Advanced Computer Systems Engineering Lab at Birzeit University.',
   srcExclude: ['README.md', 'slides-src/**'],
   cleanUrls: true,
+  // Exp 9 links to the student's own server on localhost:8080
+  ignoreDeadLinks: 'localhostLinks',
 
   vite: {
     resolve: {
