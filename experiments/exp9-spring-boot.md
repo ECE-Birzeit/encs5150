@@ -120,7 +120,7 @@ Open [start.spring.io](https://start.spring.io){target="_blank"} in a browser an
 
 Then click **Add Dependencies** (top right), type `web`, and choose **Spring Web**. It shows up under *Dependencies* on the right.
 
-Click **Generate**. A file `exp9.zip` downloads. Extract it somewhere easy to find, such as your lab folder. You get a folder `exp9` with a file `pom.xml` inside.
+Click **Generate**. A file `exp9.zip` downloads. Extract it somewhere easy to find, such as your lab folder. You get a folder `exp9` with a file `pom.xml` inside. On Windows, **Extract All** puts it inside a second folder of the same name, `exp9\exp9\pom.xml`: the inner `exp9` is the project.
 
 ::: tip What is Maven?
 **Maven** is a build tool for Java, like Gradle is for Android. `pom.xml` lists the libraries the project needs, and Maven downloads them. *Spring Web* added one line to it, `spring-boot-starter-webmvc`, which brings in Spring MVC, Tomcat and Jackson. The project also comes with `mvnw`, a small script that downloads Maven itself, so you don't install it.
@@ -128,7 +128,7 @@ Click **Generate**. A file `exp9.zip` downloads. Extract it somewhere easy to fi
 
 ## Step 3: Open and run it
 
-1. In IntelliJ, choose **Open** on the Welcome screen (or **File → Open**) and choose the **`exp9` folder that has `pom.xml` directly inside it**. Not the folder above it, and not the zip.
+1. In IntelliJ, choose **Open** on the Welcome screen (or **File → Open**) and choose the **`exp9` folder that has `pom.xml` directly inside it** (on Windows, usually the inner one). Not the folder above it, and not the zip.
 2. If asked, click **Trust Project**.
 3. Wait while IntelliJ downloads the libraries. The progress bar is at the bottom right. The first time takes a few minutes.
 4. If a yellow bar says that no JDK is set up, open **File → Project Structure → Project → SDK → Download JDK**, choose version **21** and any vendor (for example *Eclipse Temurin*), and click **Download**.
@@ -152,7 +152,7 @@ Tomcat started on port 8080 (http) with context path '/'
 Started Exp9Application in 1.4 seconds
 ```
 
-The server is now running, and keeps running until you stop it. Open [http://localhost:8080](http://localhost:8080){target="_blank"} in a browser. You get a **Whitelabel Error Page** with status `404`. That is correct: the server answered, but there is nothing at that address yet.
+The server is now running, and keeps running until you stop it. On Windows, the first run may open a **Windows Security** window asking whether Java may use the network. Either answer is fine for this lab: the browser, Postman and the emulator all connect from your own computer, which the firewall doesn't block. Only a real phone needs **Allow**. Open [http://localhost:8080](http://localhost:8080){target="_blank"} in a browser. You get a **Whitelabel Error Page** with status `404`. That is correct: the server answered, but there is nothing at that address yet.
 
 ::: warning After every change, run it again
 The server only sees your code as it was when it started. After you change a file, click the **Rerun** button in the Run panel (or press <kbd>Ctrl</kbd>+<kbd>F5</kbd>, <kbd>⌘</kbd>+<kbd>R</kbd> on macOS). To stop it, click the red square.
@@ -250,7 +250,7 @@ Then break the code, one change at a time, and undo each one afterwards:
 | Do this | What happens | Why |
 | --- | --- | --- |
 | Remove `@Service` from `StudentService` and rerun | The server doesn't start: `Parameter 0 of constructor in StudentController required a bean of type 'StudentService' that could not be found` | Spring never created a `StudentService`, so it has nothing to give the controller |
-| Remove `getAge` from `Student`, rerun, and `GET /students` | The students have no `age` field | Jackson writes one field per getter |
+| In `Student`, right-click `getAge` → **Refactor → Rename** (<kbd>Shift</kbd>+<kbd>F6</kbd>), call it `getYears`, rerun, and `GET /students` | `{"id":1,"name":"Ahmad","years":21}`, and a `POST` with `"age"` still works | Jackson writes one field per getter, named after the getter. It reads with the setters, and `setAge` didn't change |
 | Start the server a second time while it is already running | `Port 8080 was already in use` | Only one program can listen on a port. Stop the first one |
 
 ## Use it from the Exp 8 app
@@ -371,7 +371,8 @@ The manual says that services are shared between requests and that this "require
 | Symptom | Cause and fix |
 | --- | --- |
 | No green play button next to `main`, or the code is full of red | IntelliJ opened the wrong folder, or has no JDK. Open the folder with `pom.xml` directly inside, and set a JDK as in Step 3. If it still fails, open the **Maven** panel on the right and click **Reload All Maven Projects**. |
-| `Port 8080 was already in use` | The server is already running, maybe in another IntelliJ window. Stop it with the red square. If something else uses the port, add `server.port=8081` to `src/main/resources/application.properties` and use `8081` in every URL. |
+| `Port 8080 was already in use` | The server is already running, maybe in another IntelliJ window. Stop it with the red square. To see what is using it on Windows, run `netstat -ano | findstr :8080` in a terminal: the last number is the program's PID, which you can find in Task Manager's **Details** tab. If something else uses the port, add `server.port=8081` to `src/main/resources/application.properties` and use `8081` in every URL. |
+| The server doesn't start, with `Unable to establish loopback connection` | Antivirus software or a locked-down temporary folder is blocking Java. Pause the antivirus or add an exception for the project folder, or use another computer. |
 | `required a bean of type '…StudentService' that could not be found` | `@Service` is missing, or `StudentService` is not in a package under `edu.birzeit.encs5150.exp9`. Spring only scans that package and the ones below it. |
 | `404` for `/students` while `/hello` works | `StudentController` is outside the scanned packages, or the server wasn't rerun after you added it. |
 | A change you made has no effect | The server is still running your old code. Click **Rerun**. |
