@@ -95,6 +95,8 @@ export default withPwa(defineConfig({
             { text: 'Android Studio', link: 'https://developer.android.com/studio' },
             { text: 'IntelliJ IDEA (Spring Boot labs)', link: 'https://www.jetbrains.com/idea/download/' },
             { text: 'Postman (REST labs)', link: 'https://www.postman.com/downloads/' },
+            { text: 'MySQL Community Server', link: 'https://dev.mysql.com/downloads/mysql/' },
+            { text: 'MySQL Workbench', link: 'https://dev.mysql.com/downloads/workbench/' },
       ],
       docs: [
             { text: 'Android Developer Guides', link: 'https://developer.android.com/guide' },
@@ -110,6 +112,8 @@ export default withPwa(defineConfig({
             { text: 'Learn Java (dev.java)', link: 'https://dev.java/learn/' },
             { text: 'Spring Guides', link: 'https://spring.io/guides' },
             { text: 'Spring Initializr', link: 'https://start.spring.io' },
+            { text: 'Accessing Data with JPA (Spring guide)', link: 'https://spring.io/guides/gs/accessing-data-jpa' },
+            { text: 'Spring Data JPA Reference', link: 'https://docs.spring.io/spring-data/jpa/reference/' },
       ],
     }),
 

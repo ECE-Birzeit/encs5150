@@ -13,7 +13,7 @@ Each guide is a step-by-step replacement for the matching chapter of the [depart
 | 7 | [Fragments](./exp7-fragments) | Fragment lifecycle, adding and swapping Fragments at runtime, sharing data with a `ViewModel` |
 | 8 | [Integrating a REST API](./exp8-rest-api) | HTTP GET and POST with `HttpURLConnection`, parsing JSON into Java objects, background threads |
 | 9 | [Spring Boot Part 1](./exp9-spring-boot) | Spring Initializr, controllers, services and models, `@GetMapping` to `@DeleteMapping`, status codes with `ResponseEntity`, Postman |
-| 10 | Spring Boot Part 2 | Continues Part 1 |
+| 10 | [Spring Boot Part 2](./exp10-spring-data-jpa) | ORM, JPA and Hibernate, a MySQL database, `@Entity` classes, `JpaRepository` and query methods, data that survives a restart |
 
 ::: info
 Lab tasks ("Todo") are handed out by your TA during the lab session and are not published here.

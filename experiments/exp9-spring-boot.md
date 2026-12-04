@@ -36,7 +36,7 @@ The server is split into three kinds of classes, each in its own package:
 | **Service** | `services` | Keeps the data and the rules for changing it | `StudentService`, a list of students in memory |
 | **Controller** | `controllers` | Maps each URL and HTTP method to a Java method, and picks the status code | `StudentController`, for `/students` |
 
-A request goes **controller → service → model** and the answer comes back the same way. The controller stays thin: it reads the request, calls the service, and turns the result into a response. The service doesn't know about HTTP at all. In Exp 10 you replace the list inside the service with a real database, and the controller doesn't change.
+A request goes **controller → service → model** and the answer comes back the same way. The controller stays thin: it reads the request, calls the service, and turns the result into a response. The service doesn't know about HTTP at all. In [Exp 10](./exp10-spring-data-jpa) you replace the list inside the service with a real database, and the controller doesn't change.
 
 ### Annotations tell Spring what a class is
 
@@ -191,7 +191,7 @@ In the `services` package, create a class `StudentService` and replace its conte
 6. **`findAll`** returns a copy of the list, so the caller can't change the real one by accident.
 7. Every method is **`synchronized`**. Tomcat handles each request on its own thread, so two requests can run at the same time, and an `ArrayList` breaks if two threads change it at once. `synchronized` makes them take turns.
 
-The list lives in memory only. When you stop the server, every change is lost, and the next run starts again with the same six students. Exp 10 fixes this with a database.
+The list lives in memory only. When you stop the server, every change is lost, and the next run starts again with the same six students. [Exp 10](./exp10-spring-data-jpa) fixes this with a database.
 
 ## Step 7: The controller
 
