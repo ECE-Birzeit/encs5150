@@ -1,6 +1,6 @@
 ---
 title: Course Project
-description: "Campus Lost & Found: the ENCS5150 course project, its requirements, marks, weekly checkpoints and starter repository."
+description: "Campus Lost & Found: the ENCS5150 course project, its requirements, marks, starter repository and how it is graded."
 ---
 
 # Course Project: Campus Lost & Found
@@ -12,13 +12,14 @@ The project uses everything from the labs: Activities and layouts (Exp 1–2), I
 | | |
 |:--|:--|
 | Team | two students |
-| Duration | four weeks, with a checkpoint in the lab each week |
-| Marks | 100, plus an individual practical discussion (15) |
+| Duration | four weeks |
+| Marks | 100 for the team, scaled by each member's discussion score out of 15 (see [Final mark](#final-mark)) |
 | Weight | 40% of the course grade, unless your instructor announces otherwise |
-| Deadline | 5 January 2027 |
+| Deadline | **Tuesday, 5 January 2027, 23:59**: your last push to the team repository |
+| Language | Java with XML layouts; minimum SDK 24, target SDK 37 |
 
 ::: info The full specification
-Your instructor hands out the project PDF. This page summarizes it; where the two differ, the PDF wins.
+Your instructor shares the project brief and the full specification. This page follows the brief and summarizes the specification.
 :::
 
 ## The two roles
@@ -147,6 +148,7 @@ Use primary and foreign keys. Decide how you prevent duplicates, and how you dea
 
 ## REST and offline mode
 
+- Your team builds its own REST endpoints in the starter's Spring Boot server (`server/api/`), backed by MySQL, as in [Exp 9](/experiments/exp9-spring-boot) and [Exp 10](/experiments/exp10-spring-data-jpa). Nobody provides a server for you.
 - Get categories or locations from the server, and send report or claim data to it. Show at least one `GET` and one `POST`, `PUT` or `DELETE`.
 - Network calls never run on the main thread (see [Exp 8](/experiments/exp8-rest-api)).
 - With no network, new reports are saved locally and marked **Pending Sync**, and the user can see that.
@@ -163,33 +165,36 @@ Use primary and foreign keys. Decide how you prevent duplicates, and how you dea
 
 ## Starter repository
 
-Every team starts from the same template repository, which your TA shares through **Classmoji**. It already holds the Android project, a Spring Boot project and MySQL in Docker, connected through a health check. Don't create these yourselves: [Starter Repository](./starter) shows how to get your team's copy, run it, and work in it.
+Every team starts from the same template repository, which you get through **Classmoji**. It already holds the Android project, a Spring Boot project and MySQL in Docker, connected through a health check. Don't create these yourselves: [Starter Repository](./starter) shows how to get your team's copy, run it, and work in it.
 
-### Commit as you go
+## Show your work with Git
 
-Your repository's history is part of the evidence that you built the project yourselves:
+Your repository's history is how your progress over the four weeks is seen, so build the project in small commits from the first week, not in one push at the end.
 
-- Each member commits from their own account, in small commits with clear messages.
-- Never force-push or rewrite pushed history.
-- At each weekly checkpoint your TA notes your latest commit.
+- Each member commits and pushes from their **own** GitHub account. The history shows who wrote what.
+- Commit small and often: one feature or fix per commit, with a message that says what changed.
+- Never force-push or rewrite history you have already pushed.
+- GitHub records when every push arrives, and you can't change that record.
 
-## Weekly checkpoints
+### Suggested pace
 
-| Week | Build | Show in the lab |
-|:--|:--|:--|
-| 1 · Design and foundation | screen flow, UI prototype, ER diagram, project structure, welcome screen, registration and login, roles | each member explains one screen flow and one relationship in the database; registration and login work |
-| 2 · Reports and local database | report form with photo, SQLite CRUD, list and details, search and filters | your TA picks a report operation; each member explains its query or event handling |
-| 3 · Claims, admin and REST | claims, admin review, statuses, notifications, REST requests, offline records and sync state | one real API request, one claim decision, and the app without network |
-| 4 · Integration and testing | favorites, saved searches, smart matching, dashboard statistics, UI polish, error handling, testing, documentation | the final demo, then an individual live change to your code |
+| Week | Build |
+|:--|:--|
+| 1 | starter running; screen flow and ER diagram; welcome, registration, login and roles |
+| 2 | reports with photos; SQLite; list, details, search and filters |
+| 3 | claims; admin review; notifications; Spring Boot endpoints and REST requests; offline records and sync |
+| 4 | favorites, saved searches, smart matching; statistics; UI polish; testing and report |
 
 ## Submission
 
-1. The complete project (your repository, or the Android Studio project as a ZIP if your TA asks for one).
+There is no submit button: your last push before the deadline is your submission. By then your team repository must contain:
+
+1. The complete project: the Android app and your Spring Boot server.
 2. An APK that installs and runs.
 3. A short report: overview, screenshots, screen-flow diagram, ER diagram, one REST request and response, test cases, and who did what.
-4. The development log for the four checkpoints: what you finished, current problems, and each member's part.
-5. A source declaration listing any external code, libraries or tutorials you used, and what you changed.
-6. Both members attend the final discussion.
+4. A source declaration listing any external code, libraries or tutorials you used, and what you changed.
+
+Both members attend the final discussion.
 
 ## Final discussion
 
@@ -211,6 +216,20 @@ You make the change, run the app, and explain the code.
 | Completes the live change | 5 |
 | Tests the change and explains the result | 2 |
 | **Total** | **15** |
+
+## Final mark
+
+Your project mark is the team mark scaled by your own discussion score:
+
+**Your mark = Team mark × (Discussion score ÷ 15)**
+
+| Team mark | Discussion score | Your mark |
+|:--|:--|:--|
+| 90 | 15 / 15 | 90 |
+| 90 | 12 / 15 | 72 |
+| 90 | 6 / 15 | 36 |
+
+The two members of a team can get different marks for the same app, so each of you must be able to explain and change any part of it.
 
 ## Academic integrity
 

@@ -166,7 +166,7 @@ To look inside the database, connect MySQL Workbench or IntelliJ's **Database** 
 
 - Each member commits from their own GitHub account, in small commits with clear messages.
 - Pull before you start working, and push when you finish, so you and your partner don't drift apart.
-- Never force-push or rewrite pushed history. Your TA notes your latest commit at each weekly checkpoint.
+- Never force-push or rewrite pushed history. GitHub records when every push arrives, and that history is how your progress is seen.
 
 ## How the health check works
 
