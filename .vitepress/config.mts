@@ -2,6 +2,14 @@ import { defineConfig } from 'vitepress'
 import { withPwa } from '@vite-pwa/vitepress'
 import { linkPreviews } from './og.mts'
 import { experimentEdges, sidebar } from './lab.mts'
+
+// Puts the Course Project link right after the experiment groups, before Downloads
+function withProject(items: ReturnType<typeof sidebar>) {
+  const at = items.findIndex((i) => i.text === 'Downloads')
+  const project = { text: 'Course Project', link: '/project/' }
+  if (at === -1) return [...items, project]
+  return [...items.slice(0, at), project, ...items.slice(at)]
+}
 import { fileURLToPath } from 'node:url'
 
 const srcDir = fileURLToPath(new URL('..', import.meta.url))
@@ -86,11 +94,13 @@ export default withPwa(defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Experiments', link: '/experiments/', activeMatch: '/experiments/' },
+      { text: 'Project', link: '/project/', activeMatch: '/project/' },
       { text: 'All labs', link: 'https://birzeit.me/' },
     ],
 
-    // Built from the pages (see lab.mts): adding an experiment or a setup page is the only step
-    sidebar: sidebar(srcDir, {
+    // Built from the pages (see lab.mts): adding an experiment or a setup page is the only step.
+    // The Course Project page is added after the experiments by withProject below.
+    sidebar: withProject(sidebar(srcDir, {
       downloads: [
             { text: 'Android Studio', link: 'https://developer.android.com/studio' },
             { text: 'IntelliJ IDEA (Spring Boot labs)', link: 'https://www.jetbrains.com/idea/download/' },
@@ -115,7 +125,7 @@ export default withPwa(defineConfig({
             { text: 'Accessing Data with JPA (Spring guide)', link: 'https://spring.io/guides/gs/accessing-data-jpa' },
             { text: 'Spring Data JPA Reference', link: 'https://docs.spring.io/spring-data/jpa/reference/' },
       ],
-    }),
+    })),
 
     outline: { level: [2, 3] },
 
