@@ -45,6 +45,20 @@ You already have Android Studio and IntelliJ IDEA from the labs. You also need [
 
 Open Docker Desktop and wait until it says it's running.
 
+## Get up to speed before you have a team
+
+You don't have to wait for your team's repository to get everything running. The template is public, so you can clone it now and practise with it:
+
+```sh
+git clone https://github.com/BZU-ENCS5150-S5/encs5150-lost-found-template.git
+```
+
+In that copy, follow [Step 3](#step-3-start-mysql-and-the-server) and [Step 4](#step-4-run-the-app) until the app shows `"database":"UP"`, then read through the code. By the time your team's repository exists, your laptop is set up and you know where things go.
+
+::: danger Practice only
+Don't write project code in this copy. You can't push to it, and its history is separate from your team's repository, so nothing you commit here can be moved across. Once your team's repository exists, run `docker compose down` in this folder, delete the folder, and clone your team's repository instead.
+:::
+
 ## Step 2: Get your team's repository
 
 Your team's repository comes from [Classmoji](https://app.classmoji.io){target="_blank"}, the site the course uses for project repositories and grades. You need a GitHub account; make one with any email if you don't have one.
