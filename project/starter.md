@@ -47,15 +47,41 @@ Open Docker Desktop and wait until it says it's running.
 
 ## Step 2: Get your team's repository
 
-1. Open the **Classmoji** link your TA shares, and sign in with GitHub.
-2. One member creates the team and invites the other. Classmoji then creates a private repository for your team, copied from the template.
-3. Each member clones **the team's** repository. In Android Studio: **File → New → Project from Version Control**, paste the repository's URL, and choose a folder. Or in a terminal:
+Your team's repository comes from [Classmoji](https://app.classmoji.io){target="_blank"}, the site the course uses for project repositories and grades. You need a GitHub account; make one with any email if you don't have one.
 
-   ```sh
-   git clone <your team's repository URL>
-   ```
+### Join the classroom
 
-Clone your team's repository, never the template itself: only your team's repository is graded.
+Each member does this once.
+
+1. Open [app.classmoji.io](https://app.classmoji.io){target="_blank"} and click **Continue with GitHub**.
+2. Enter your **Birzeit email**. Classmoji emails you a 6-digit code: type it in within a few minutes. Then fill in your name and student ID.
+3. You land in the course's classroom. If it isn't there, your TA hasn't added your email yet: tell them.
+4. GitHub emails you an invite to join the course's GitHub organization, **BZU-ENCS5150-S5**. Accept it. Until you do, your membership shows as **Pending** and you can't open your team's repository.
+
+### Form your team
+
+Agree on your partner first. Teams are two students. **Only one** of you creates the team; the other joins it.
+
+1. In the classroom, open **Repositories**. The project shows **No team yet** with a **Join a team** link. Click it.
+2. **Member A:** under **Create a Team**, click **Create New Team**, type a team name and click **Create**. Classmoji creates the team and, a moment later, your team's private repository, copied from the template.
+3. **Member B:** open the same page. Under **Join a Team**, find Member A's team and click **Join**.
+4. Both of you now see the team under **Your Team**, and the repository is listed under **Repositories**.
+
+::: warning Team names and deadline
+- The team name becomes part of the repository's name, so keep it short and plain, for example `team-ahmad-sara`. Don't use your student IDs.
+- If you join the wrong team, click **Leave Team** and join the right one.
+- Teams close at the **formation deadline** shown on the page. After that you can't create, join or leave a team: ask your TA.
+:::
+
+### Clone your team's repository
+
+Each member clones **the team's** repository. Its link is under **Repositories** in Classmoji. In Android Studio: **File → New → Project from Version Control**, paste the repository's URL, and choose a folder. Or in a terminal:
+
+```sh
+git clone <your team's repository URL>
+```
+
+Clone your team's repository, never the template itself: only your team's repository is graded. There's no submit button: whatever you push to it before the deadline is your submission.
 
 ## Step 3: Start MySQL and the server
 
