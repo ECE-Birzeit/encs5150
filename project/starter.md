@@ -67,10 +67,13 @@ Your team's repository comes from [Classmoji](https://app.classmoji.io){target="
 
 Each member does this once.
 
-1. Open [app.classmoji.io](https://app.classmoji.io){target="_blank"} and click **Continue with GitHub**.
-2. Enter your **Birzeit email**. Classmoji emails you a 6-digit code: type it in within a few minutes. Then fill in your name and student ID.
-3. You land in the course's classroom. If it isn't there, your TA hasn't added your email yet: tell them.
-4. GitHub emails you an invite to join the course's GitHub organization, **BZU-ENCS5150-S5**. Accept it. Until you do, your membership shows as **Pending** and you can't open your team's repository.
+1. Open the class invite link: [app.classmoji.io/join/zrUeMxEYf2rOGu3n](https://app.classmoji.io/join/zrUeMxEYf2rOGu3n){target="_blank"}.
+2. Click **Sign in to join** and sign in with GitHub.
+3. The first time, Classmoji asks for your **Birzeit email** and emails you a 6-digit code: type it in within a few minutes. Then fill in your name and student ID.
+4. Back on the invite page, click **Join class**.
+5. Classmoji sends you to GitHub to accept the course's organization, **BZU-ENCS5150-S5**. Accept it, then go back to Classmoji. Until you accept, your membership shows as **Pending** and you can't open your team's repository.
+
+If the link says it's no longer active, ask your TA for the current one.
 
 ### Form your team
 
