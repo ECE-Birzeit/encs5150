@@ -182,7 +182,7 @@ Your team starts from a ready repository with the three parts already connected:
 4. Open <http://localhost:8080/api/health>. It should say `{"server":"UP","database":"UP"}`.
 5. Open the folder in Android Studio, run the app on the emulator, and tap **Check connection** (allow **Nearby devices** when asked).
 
-The repository's README has the details for Windows, macOS and Linux and a list of common problems.
+The repository's README has the details for Windows, macOS and Linux. [Build the Starter Project](./starter) explains every file in it, step by step.
 
 ### Commit as you go
 

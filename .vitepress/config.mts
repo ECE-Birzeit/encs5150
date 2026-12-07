@@ -6,7 +6,14 @@ import { experimentEdges, sidebar } from './lab.mts'
 // Puts the Course Project link right after the experiment groups, before Downloads
 function withProject(items: ReturnType<typeof sidebar>) {
   const at = items.findIndex((i) => i.text === 'Downloads')
-  const project = { text: 'Course Project', link: '/project/' }
+  const project = {
+    text: 'Course Project',
+    collapsed: false,
+    items: [
+      { text: 'Requirements', link: '/project/' },
+      { text: 'Build the Starter', link: '/project/starter' },
+    ],
+  }
   if (at === -1) return [...items, project]
   return [...items.slice(0, at), project, ...items.slice(at)]
 }
