@@ -130,10 +130,7 @@ export default withPwa(defineConfig({
       { icon: 'github', link: 'https://github.com/ECE-Birzeit/encs5150' },
     ],
 
-    footer: {
-      message: 'ENCS5150 · Advanced Computer Systems Engineering Laboratory',
-      copyright: 'Developed by <a href="https://mabushelbaia.com" target="_blank">Mohammad Abu-Shelbaia</a>',
-    },
+    // The footer is theme/components/SiteFooter.vue (home page only)
   },
 
   // Installable, offline-capable app. Icons are rendered from favicon.svg (the sidebar logo).

@@ -1,5 +1,6 @@
 ---
 title: "Singleton and Shared Preferences"
+topics: "The singleton pattern, saving key–value data with SharedPreferences"
 short: "Singleton and Shared Preferences"
 manual: "/ENCS515-Manual-2025.pdf#page=69"
 slides: "/slides/exp6-preferences.pdf"

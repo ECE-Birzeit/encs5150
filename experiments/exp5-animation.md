@@ -1,5 +1,6 @@
 ---
 title: "Frame Animation and Tween Animation"
+topics: "Frame-by-frame animation, cross-fades, translate / rotate / scale / alpha, the Animation class"
 short: "Frame and Tween Animation"
 manual: "/ENCS515-Manual-2025.pdf#page=55"
 slides: "/slides/exp5-animation.pdf"

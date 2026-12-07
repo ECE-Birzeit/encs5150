@@ -1,5 +1,6 @@
 ---
 title: "Spring Boot Part 2"
+topics: "ORM, JPA and Hibernate, a MySQL database, @Entity classes, JpaRepository and query methods, data that survives a restart"
 short: "Spring Boot 2"
 manual: "/ENCS515-Manual-2025.pdf#page=118"
 slides: "/slides/exp10-spring-data-jpa.pdf"

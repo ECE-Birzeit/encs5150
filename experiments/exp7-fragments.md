@@ -1,5 +1,6 @@
 ---
 title: "Fragments"
+topics: "Fragment lifecycle, adding and swapping Fragments at runtime, sharing data with a ViewModel"
 short: "Fragments"
 manual: "/ENCS515-Manual-2025.pdf#page=79"
 slides: "/slides/exp7-fragments.pdf"

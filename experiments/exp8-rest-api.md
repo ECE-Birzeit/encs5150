@@ -1,5 +1,6 @@
 ---
 title: "Integrating a REST API"
+topics: "HTTP GET and POST with HttpURLConnection, parsing JSON into Java objects, background threads"
 short: "REST API"
 manual: "/ENCS515-Manual-2025.pdf#page=90"
 slides: "/slides/exp8-rest-api.pdf"

@@ -1,5 +1,6 @@
 ---
 title: "Spring Boot Part 1"
+topics: "Spring Initializr, controllers, services and models, @GetMapping to @DeleteMapping, status codes with ResponseEntity, Postman"
 short: "Spring Boot 1"
 manual: "/ENCS515-Manual-2025.pdf#page=102"
 slides: "/slides/exp9-spring-boot.pdf"

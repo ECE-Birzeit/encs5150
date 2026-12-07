@@ -1,5 +1,6 @@
 ---
 title: "Introduction to Android Programming"
+topics: "Android Studio, project structure, Activities, the manifest, running on an emulator and a device"
 short: "Introduction to Android"
 manual: "/ENCS515-Manual-2025.pdf#page=3"
 slides: "/slides/exp1-intro.pdf"

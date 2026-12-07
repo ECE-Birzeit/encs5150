@@ -1,5 +1,6 @@
 ---
 title: "Android Layouts"
+topics: "Views and ViewGroups, XML layouts, layouts built in code, Intents between Activities, event listeners"
 manual: "/ENCS515-Manual-2025.pdf#page=15"
 slides: "/slides/exp2-layouts.pdf"
 ---

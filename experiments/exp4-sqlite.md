@@ -1,5 +1,6 @@
 ---
 title: "SQLite Database"
+topics: "Creating and querying a local database with SQLiteOpenHelper, cursors, confirmation dialogs"
 manual: "/ENCS515-Manual-2025.pdf#page=47"
 slides: "/slides/exp4-sqlite.pdf"
 ---
