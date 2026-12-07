@@ -11,7 +11,7 @@ function withProject(items: ReturnType<typeof sidebar>) {
     collapsed: false,
     items: [
       { text: 'Requirements', link: '/project/' },
-      { text: 'Build the Starter', link: '/project/starter' },
+      { text: 'Starter Repository', link: '/project/starter' },
     ],
   }
   if (at === -1) return [...items, project]

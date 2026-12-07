@@ -163,26 +163,7 @@ Use primary and foreign keys. Decide how you prevent duplicates, and how you dea
 
 ## Starter repository
 
-Your team starts from a ready repository with the three parts already connected:
-
-| Part | What it is |
-|:--|:--|
-| `app/` | an Android Studio project with a package folder for each part of the app, and one screen with a **Check connection** button |
-| `server/api/` | a Spring Boot project with one endpoint, `GET /api/health` |
-| `docker-compose.yml` | starts MySQL and the Spring Boot server with one command |
-
-1. Accept the project link your TA shares on **Classmoji**. It creates a repository for your team from the starter.
-2. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows asks to turn on WSL 2: say yes).
-3. Clone your team's repository, and in its folder run:
-
-   ```sh
-   docker compose up -d --build
-   ```
-
-4. Open <http://localhost:8080/api/health>. It should say `{"server":"UP","database":"UP"}`.
-5. Open the folder in Android Studio, run the app on the emulator, and tap **Check connection** (allow **Nearby devices** when asked).
-
-The repository's README has the details for Windows, macOS and Linux. [Build the Starter Project](./starter) explains every file in it, step by step.
+Every team starts from the same template repository, which your TA shares through **Classmoji**. It already holds the Android project, a Spring Boot project and MySQL in Docker, connected through a health check. Don't create these yourselves: [Starter Repository](./starter) shows how to get your team's copy, run it, and work in it.
 
 ### Commit as you go
 
