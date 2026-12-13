@@ -26,12 +26,9 @@ The full specification of every module is in the [project brief (PDF)](/project/
 :::
 
 ::: warning Clarifications to the project brief
-These apply on top of the brief. Where the two differ, this page is the one that counts.
-
 1. **There is no course-provided server.** Your team writes its own REST endpoints in the starter's Spring Boot server (`server/api/`) and runs it on your own laptop with Docker.
-2. **The administrator login is fixed.** The brief says your instructor gives it to you separately. Instead, every app ships with `admin@lostfound.test` and password `Admin#5150` ([details](#the-two-roles)).
+2. **The administrator login.** Use these credentials for the pre-created administrator account: email `admin@lostfound.test`, password `Admin#5150` ([details](#the-two-roles)).
 3. **There are two databases.** The app keeps its own data in SQLite on the phone, which is what works offline. Your server keeps its data in MySQL in Docker ([details](#database)).
-4. **Weight:** the project is 40% of the course grade, unless your instructor announces otherwise.
 :::
 
 ## The two roles
