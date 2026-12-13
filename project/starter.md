@@ -1,7 +1,7 @@
 ---
 title: Starter Repository
-document: "/project/ENCS5150-Project-Brief.docx"
-documentLabel: "Project brief (Word)"
+document: "/project/ENCS5150-Project-Brief.pdf"
+documentLabel: "Project brief (PDF)"
 description: "Get your team's copy of the project template, run the Android app, the Spring Boot server and MySQL, and check that they are connected."
 ---
 

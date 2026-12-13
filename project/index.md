@@ -1,7 +1,7 @@
 ---
 title: Course Project
-document: "/project/ENCS5150-Project-Brief.docx"
-documentLabel: "Project brief (Word)"
+document: "/project/ENCS5150-Project-Brief.pdf"
+documentLabel: "Project brief (PDF)"
 description: "Campus Lost & Found: the ENCS5150 course project, its requirements, marks, starter repository and how it is graded."
 ---
 
@@ -22,7 +22,7 @@ The project uses everything from the labs: Activities and layouts (Exp 1–2), I
 | Server | your team's own Spring Boot server with MySQL, from the starter. **There is no course-provided server.** |
 
 ::: info The project brief
-The full specification of every module is in the [project brief (Word)](/project/ENCS5150-Project-Brief.docx){download}. This page summarizes it and adds the clarifications below.
+The full specification of every module is in the [project brief (PDF)](/project/ENCS5150-Project-Brief.pdf){target="_blank"}. This page summarizes it and adds the clarifications below.
 :::
 
 ::: warning Clarifications to the project brief
