@@ -3,7 +3,8 @@
 // Background: Examples, Configuration Steps, ...), "Lab manual (PDF)": the page's own `manual:`
 // link (its chapter) or, failing that, the lab's whole manual (themeConfig.lab.manual, set by
 // lab-template's config), and "Slides (PDF)" when the page sets `slides:`. Same component on
-// every lab site.
+// every lab site. Any page may also set `document:` (a file to download) and `documentLabel:`
+// (its button text), as the project pages do for the project brief.
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 
@@ -13,6 +14,8 @@ const target = ref<{ id: string } | null>(null)
 const IDS = ['procedure', 'examples', 'example', 'lab-work', 'tasks']
 const isExperiment = computed(() => /\/experiments\/exp\d+-/.test(route.path))
 const slides = computed(() => (isExperiment.value && frontmatter.value.slides ? withBase(frontmatter.value.slides) : ''))
+const document_ = computed(() => (frontmatter.value.document ? withBase(frontmatter.value.document) : ''))
+const documentLabel = computed(() => frontmatter.value.documentLabel || 'Document')
 const manual = computed(() => {
   const link = frontmatter.value.manual || theme.value.lab?.manual
   return isExperiment.value && link ? withBase(link) : ''
@@ -42,7 +45,8 @@ function go(e: MouseEvent) {
 </script>
 
 <template>
-  <div v-if="target || manual || slides" class="jump-row">
+  <div v-if="target || manual || slides || document_" class="jump-row">
+    <a v-if="document_" class="jump alt dl" :href="document_" download>{{ documentLabel }} <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a v-if="slides" class="jump alt" :href="slides" target="_blank" rel="noopener">Slides (PDF) <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a v-if="manual" class="jump alt" :href="manual" target="_blank" rel="noopener">Lab manual (PDF) <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a v-if="target" class="jump" :href="'#' + target.id" @click="go">Jump to the procedure <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -62,6 +66,7 @@ function go(e: MouseEvent) {
 .jump .icon { flex: none; transition: transform .3s }
 .jump:hover .icon { transform: translateY(2px) }
 .jump.alt:hover .icon { transform: translate(1px, -1px) }
+.jump.alt.dl:hover .icon { transform: translateY(2px) }
 .jump.alt:hover span { transform: translate(2px, -2px) }
 @media (prefers-reduced-motion: reduce) { .jump span { transition: none } }
 </style>

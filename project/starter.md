@@ -1,11 +1,17 @@
 ---
 title: Starter Repository
+document: "/project/ENCS5150-Project-Brief.docx"
+documentLabel: "Project brief (Word)"
 description: "Get your team's copy of the project template, run the Android app, the Spring Boot server and MySQL, and check that they are connected."
 ---
 
 # Starter Repository
 
 Every team starts the [course project](./) from the same template repository. It already holds an Android project, a Spring Boot project and a MySQL database in Docker, connected to each other. Don't create these yourselves: you get your copy of the template, run it, and build the project inside it.
+
+::: tip No course-provided server
+The Spring Boot server in the template is yours: your team writes its REST endpoints and runs it on your own laptop with Docker. Nobody runs a server for the course.
+:::
 
 ## What's in it
 

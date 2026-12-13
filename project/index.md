@@ -1,5 +1,7 @@
 ---
 title: Course Project
+document: "/project/ENCS5150-Project-Brief.docx"
+documentLabel: "Project brief (Word)"
 description: "Campus Lost & Found: the ENCS5150 course project, its requirements, marks, starter repository and how it is graded."
 ---
 
@@ -17,9 +19,10 @@ The project uses everything from the labs: Activities and layouts (Exp 1–2), I
 | Weight | 40% of the course grade, unless your instructor announces otherwise |
 | Deadline | **Tuesday, 5 January 2027, 23:59**: your last push to the team repository |
 | Language | Java with XML layouts; minimum SDK 24, target SDK 37 |
+| Server | your team's own Spring Boot server with MySQL, from the starter. **There is no course-provided server.** |
 
-::: info The full specification
-Your instructor shares the project brief and the full specification. This page follows the brief and summarizes the specification.
+::: info The project brief
+Everything on this page, plus the full specification of every module, is in one document: [download the project brief (Word)](/project/ENCS5150-Project-Brief.docx){download}.
 :::
 
 ## The two roles
@@ -29,7 +32,13 @@ Your instructor shares the project brief and the full specification. This page f
 | **Student** | register and log in; report lost or found items; browse, search and save reports; submit claims; follow their reports and claims; get notifications; edit their profile |
 | **Administrator** | approve or reject reports; review claims; update statuses; manage categories and campus locations; deactivate accounts; see statistics |
 
-The administrator account is created in advance. Your instructor gives you its login separately: never write a real password in your code or your report.
+Your app must ship with this administrator account, created automatically on first run and stored hashed like every password. Students can't register as administrators.
+
+| Email | Password |
+|:--|:--|
+| `admin@lostfound.test` | `Admin#5150` |
+
+Your TA logs in with it to test the administrator screens. It's a test account for this project only.
 
 ## Requirements and marks
 
@@ -126,8 +135,11 @@ The administrator account is created in advance. Your instructor gives you its l
 - Add, edit and deactivate categories and campus locations.
 - Deactivate a user account without losing their reports and claims.
 - Record administrator actions in an audit table.
+- Ship the pre-created administrator account [above](#the-two-roles).
 
 ## Database
+
+The project has two databases. The app keeps its own data in **SQLite** on the phone, which is what lets it work offline. Your Spring Boot server keeps its data in **MySQL** in Docker, and the app syncs with it over REST.
 
 Design your own SQLite schema, as long as it covers at least these tables:
 
