@@ -1,7 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withPwa } from '@vite-pwa/vitepress'
-import { linkPreviews } from './og.mts'
-import { experimentEdges, sidebar } from './lab.mts'
+import { experimentEdges, labVite, linkPreviews, sidebar } from '@ece-birzeit/lab-core/config'
 
 // Puts the Course Project link right after the experiment groups, before Downloads
 function withProject(items: ReturnType<typeof sidebar>) {
@@ -21,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 
 const srcDir = fileURLToPath(new URL('..', import.meta.url))
 
-// Per-experiment link previews, drawn at build time (see og.mts)
+// Per-experiment link previews, drawn at build time (lab-core)
 const og = linkPreviews({ code: 'ENCS5150', name: 'Advanced Computer Systems Engineering Laboratory', host: 'encs5150.birzeit.me', accent: '#fb923c', platform: 'Android (Java) · Spring Boot' })
 
 // BASE_PATH is set by the GitHub Pages workflow ("/repo-name/" or "/" with a custom domain).
@@ -38,17 +37,7 @@ export default withPwa(defineConfig({
   // Exp 9 links to the student's own server on localhost:8080
   ignoreDeadLinks: 'localhostLinks',
 
-  vite: {
-    resolve: {
-      alias: [
-        // "On this page" with foldable sections (theme/components/CollapsibleOutline.vue)
-        {
-          find: /^.*\/VPDocAsideOutline\.vue$/,
-          replacement: fileURLToPath(new URL('./theme/components/CollapsibleOutline.vue', import.meta.url)),
-        },
-      ],
-    },
-  },
+  vite: labVite(),
   lastUpdated: true,
 
   // LaTeX math in any page: $inline$ and $$display$$ blocks, rendered to SVG at build time
@@ -79,7 +68,7 @@ export default withPwa(defineConfig({
 
   buildEnd: og.buildEnd,
 
-  // No Previous page on the first experiment, no Next page on the last (see lab.mts)
+  // No Previous page on the first experiment, no Next page on the last (lab-core)
   transformPageData: experimentEdges(srcDir),
 
   // Link previews: per-page title, the page's (or site's) description, and canonical URL.
@@ -105,7 +94,7 @@ export default withPwa(defineConfig({
       { text: 'All labs', link: 'https://birzeit.me/' },
     ],
 
-    // Built from the pages (see lab.mts): adding an experiment or a setup page is the only step.
+    // Built from the pages (lab-core): adding an experiment or a setup page is the only step.
     // The Course Project page is added after the experiments by withProject below.
     sidebar: withProject(sidebar(srcDir, {
       downloads: [
@@ -147,7 +136,7 @@ export default withPwa(defineConfig({
       { icon: 'github', link: 'https://github.com/ECE-Birzeit/encs5150' },
     ],
 
-    // The footer is theme/components/SiteFooter.vue (home page only)
+    // The footer is SiteFooter, from lab-core (home page only)
   },
 
   // Installable, offline-capable app. Icons are rendered from favicon.svg (the sidebar logo).

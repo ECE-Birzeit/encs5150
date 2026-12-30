@@ -35,6 +35,8 @@ npm run preview    # serve the built site
 | `.vitepress/config.mts` | Site config: nav, sidebar, search, link previews |
 | `.vitepress/theme/custom.css` | Theme colours and overrides |
 
+The theme's shared components, the sidebar and link-preview code and the offline-app check come from [lab-core](https://github.com/ECE-Birzeit/lab-core), which every lab site can use. Its version is pinned in `package.json`. To change shared code, change it there, publish a release, then point this site at it.
+
 ## Contributing
 
 Found a mistake? Click **Edit this page on GitHub** at the bottom of any page, or [open an issue](https://github.com/ECE-Birzeit/encs5150/issues/new/choose). The [contributing guide](https://github.com/ECE-Birzeit/.github/blob/main/CONTRIBUTING.md) covers writing style and pull requests.

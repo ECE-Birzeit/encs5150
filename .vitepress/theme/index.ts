@@ -2,16 +2,11 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import './custom.css'
-
-import RegisterSW from './components/RegisterSW.vue'
-import JumpToProcedure from './components/JumpToProcedure.vue'
-import ContinueReading from './components/ContinueReading.vue'
-import ExperimentIndex from './components/ExperimentIndex.vue'
-
-import SiteFooter from './components/SiteFooter.vue'
-import HomeSections from './components/HomeSections.vue'
-import { data as counts } from './counts.data'
+import {
+  ContinueReading, ExperimentIndex, HomeSections, JumpToProcedure, RegisterSW, SiteFooter, counts,
+} from '@ece-birzeit/lab-core/theme'
+import '@ece-birzeit/lab-core/theme/course-icon.css'
+import './custom.css' // after lab-core, so this site's styles win
 
 // The home page's section strip (counts from the pages) and the footer (home page only)
 const sections = [
