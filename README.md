@@ -29,6 +29,7 @@ npm run preview    # serve the built site
 | `index.md` | Home page |
 | `setup/index.md` | Setup guide: Android Studio, the emulator, creating lab projects |
 | `experiments/` | Experiment index and one page per experiment |
+| `project/` | The course project: requirements and the starter guide |
 | `snippets/` | Long code files included with `<<< @/snippets/File.java{java}` |
 | `public/` | Static files served as-is: logo, link-preview image, manual PDF |
 | `.vitepress/config.mts` | Site config: nav, sidebar, search, link previews |
@@ -40,7 +41,7 @@ Found a mistake? Click **Edit this page on GitHub** at the bottom of any page, o
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`, so merged changes are live within a couple of minutes at [encs5150.birzeit.me](https://encs5150.birzeit.me).
+Every pull request is built and tested. Merging into `main` publishes the site at [encs5150.birzeit.me](https://encs5150.birzeit.me) within a few minutes, then checks it live; if it is broken, the previous version goes back up by itself. To go back by hand, use **Actions > Roll back**. The [pipeline guide](https://github.com/ECE-Birzeit/.github/blob/main/PIPELINE.md) covers the checks and what to do when one fails.
 
 ## License
 
